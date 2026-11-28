@@ -1,0 +1,65 @@
+name: ClaudeUsage
+options:
+  bundleIdPrefix: com.khanhtm
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    DEVELOPMENT_TEAM: W28639ZC5U   # Personal Team (free Apple ID)
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "5.10"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_HARDENED_RUNTIME: YES
+
+targets:
+  ClaudeUsage:
+    type: application
+    platform: macOS
+    sources:
+      - App
+      - Shared
+    dependencies:
+      - target: ClaudeUsageWidget
+        embed: true
+        codeSign: true
+    entitlements:
+      path: App/ClaudeUsage.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - $(TeamIdentifierPrefix)com.khanhtm.ClaudeUsage
+    info:
+      path: App/Info.plist
+      properties:
+        LSUIElement: true
+        AppGroupID: $(TeamIdentifierPrefix)com.khanhtm.ClaudeUsage
+        CFBundleDisplayName: Claude Usage
+        LSApplicationCategoryType: public.app-category.developer-tools
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.khanhtm.ClaudeUsage
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+
+  ClaudeUsageWidget:
+    type: app-extension
+    platform: macOS
+    sources:
+      - Widget
+      - Shared
+    entitlements:
+      path: Widget/ClaudeUsageWidget.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.application-groups:
+          - $(TeamIdentifierPrefix)com.khanhtm.ClaudeUsage
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: Claude Usage
+        AppGroupID: $(TeamIdentifierPrefix)com.khanhtm.ClaudeUsage
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.khanhtm.ClaudeUsage.Widget

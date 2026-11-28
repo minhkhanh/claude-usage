@@ -1,0 +1,5 @@
+build/
+ClaudeUsage.xcodeproj/
+*.xcuserstate
+.DS_Store
+.claude/
